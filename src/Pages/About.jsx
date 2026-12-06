@@ -90,7 +90,10 @@ const About = () => {
       <div className="projects-cta section-head">
         <h3>Projects &amp; Certifications</h3>
         <Link className="project-link" to="/projects">
-          View my projects &amp; certifications →
+          View my projects &amp; certifications
+          <span className="project-link-arrow" aria-hidden="true">
+            ↗
+          </span>
         </Link>
       </div>
       <GithubActivity />

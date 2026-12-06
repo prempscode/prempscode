@@ -439,7 +439,8 @@ body {
 }
 
 .project-action-arrow,
-.certificate-link-arrow {
+.certificate-link-arrow,
+.project-link-arrow {
   display: inline-block;
   max-width: 0;
   overflow: hidden;
@@ -454,10 +455,17 @@ body {
     transform 0.2s ease;
 }
 
+.project-link-arrow {
+  position: relative;
+  top: 2px;
+}
+
 .project-action:hover .project-action-arrow,
 .project-action:focus-visible .project-action-arrow,
 .certificate-link:hover .certificate-link-arrow,
-.certificate-link:focus-visible .certificate-link-arrow {
+.certificate-link:focus-visible .certificate-link-arrow,
+.project-link:hover .project-link-arrow,
+.project-link:focus-visible .project-link-arrow {
   max-width: 1em;
   margin-left: 6px;
   opacity: 1;
@@ -783,7 +791,8 @@ body {
   }
 
   .project-action-arrow,
-  .certificate-link-arrow {
+  .certificate-link-arrow,
+  .project-link-arrow {
     transition: none;
   }
 }
