@@ -1,4 +1,5 @@
 import "./pages.css";
+import ResumeButton from "../components/ResumeButton";
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
             architecture, reliability, and performance.
           </p>
           <p>Love learning and bringing creative ideas to life 😎</p>
+          <ResumeButton />
         </div>
         <div className="pic">
           <img src="/img2.png" alt="profile-pic-Prem" />

@@ -1,0 +1,217 @@
+.resume-button-wrap {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  margin: 12px 8px 12px 0;
+  vertical-align: middle;
+}
+
+.resume-button-wrap:has(.resume-button:focus-visible) {
+  outline: 3px dashed #9a9b9d;
+  outline-offset: 7px;
+}
+
+.resume-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 0;
+  background-color: #17181b;
+  color: #f3f4f6;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px)
+  );
+  filter: drop-shadow(3px 3px 0 #636363);
+  cursor: pointer;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.resume-button:hover {
+  transform: translate(-1px, -1px);
+  background-color: #242629;
+}
+
+.resume-button:active {
+  transform: translate(2px, 2px);
+  filter: drop-shadow(2px 2px 0 #636363);
+}
+
+.resume-button:focus-visible {
+  outline: none;
+}
+
+.resume-button__text {
+  background-image: linear-gradient(
+    110deg,
+    #f3f4f6 0%,
+    #f3f4f6 39%,
+    rgb(154 155 157 / 90%) 50%,
+    #f3f4f6 61%,
+    #f3f4f6 100%
+  );
+  background-position: 140% center;
+  background-size: 250% 100%;
+  background-clip: text;
+  color: transparent;
+  font-family: "Pixelify Sans", "Courier New", monospace;
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: resume-button-shine 2.5s linear infinite;
+}
+
+.resume-button__crown {
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform: rotate(10deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.resume-button-wrap:hover .resume-button__crown,
+.resume-button-wrap:has(.resume-button:focus-visible) .resume-button__crown {
+  animation: resume-button-crown-jump 500ms
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.resume-button-wrap.is-celebrating .resume-button__crown {
+  animation: resume-button-crown-celebrate 650ms
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.resume-button__confetti {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@keyframes resume-button-shine {
+  0% {
+    background-position: 140% center;
+  }
+
+  22%,
+  100% {
+    background-position: -40% center;
+  }
+}
+
+@keyframes resume-button-crown-jump {
+  0%,
+  100% {
+    transform: rotate(10deg) scale(1);
+  }
+
+  16% {
+    transform: rotate(10deg) scaleX(1.15) scaleY(0.8);
+  }
+
+  42% {
+    transform: translateY(-8px) rotate(10deg) scaleX(0.9) scaleY(1.2);
+  }
+
+  64% {
+    transform: translateY(-5px) rotate(10deg) scaleX(0.98) scaleY(1.04);
+  }
+
+  82% {
+    transform: rotate(10deg) scaleX(1.12) scaleY(0.84);
+  }
+}
+
+@keyframes resume-button-crown-celebrate {
+  0%,
+  100% {
+    transform: rotate(10deg) scale(1);
+  }
+
+  18% {
+    transform: rotate(10deg) scaleX(1.18) scaleY(0.76);
+  }
+
+  46% {
+    transform: translateY(-16px) rotate(10deg) scaleX(0.88) scaleY(1.24);
+  }
+
+  68% {
+    transform: translateY(-8px) rotate(10deg) scaleX(0.98) scaleY(1.04);
+  }
+
+  84% {
+    transform: rotate(10deg) scaleX(1.12) scaleY(0.84);
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-button {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+
+  .resume-button__crown {
+    top: -11px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .resume-button__text {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-button,
+  .resume-button__text {
+    animation: none;
+    transition: none;
+  }
+
+  .resume-button:hover,
+  .resume-button:active {
+    transform: none;
+  }
+
+  .resume-button-wrap:hover .resume-button__crown,
+  .resume-button-wrap:has(.resume-button:focus-visible) .resume-button__crown,
+  .resume-button-wrap.is-celebrating .resume-button__crown {
+    animation: none;
+  }
+}
