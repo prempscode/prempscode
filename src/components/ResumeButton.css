@@ -7,7 +7,7 @@
 }
 
 .resume-button-wrap:has(.resume-button:focus-visible) {
-  outline: 3px dashed #9a9b9d;
+  outline: 3px dashed var(--focus-color);
   outline-offset: 7px;
 }
 
@@ -18,8 +18,8 @@
   justify-content: center;
   padding: 6px 12px;
   border: 0;
-  background-color: #17181b;
-  color: #f3f4f6;
+  background-color: var(--surface);
+  color: var(--text-primary);
   clip-path: polygon(
     0 8px,
     4px 8px,
@@ -42,7 +42,7 @@
     4px calc(100% - 8px),
     0 calc(100% - 8px)
   );
-  filter: drop-shadow(3px 3px 0 #636363);
+  filter: drop-shadow(3px 3px 0 var(--button-shadow));
   cursor: pointer;
   transition:
     transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -53,12 +53,12 @@
 
 .resume-button:hover {
   transform: translate(-1px, -1px);
-  background-color: #242629;
+  background-color: var(--surface-hover);
 }
 
 .resume-button:active {
   transform: translate(2px, 2px);
-  filter: drop-shadow(2px 2px 0 #636363);
+  filter: drop-shadow(2px 2px 0 var(--button-shadow));
 }
 
 .resume-button:focus-visible {
@@ -68,11 +68,11 @@
 .resume-button__text {
   background-image: linear-gradient(
     110deg,
-    #f3f4f6 0%,
-    #f3f4f6 39%,
-    rgb(154 155 157 / 90%) 50%,
-    #f3f4f6 61%,
-    #f3f4f6 100%
+    var(--text-primary) 0%,
+    var(--text-primary) 39%,
+    var(--text-muted) 50%,
+    var(--text-primary) 61%,
+    var(--text-primary) 100%
   );
   background-position: 140% center;
   background-size: 250% 100%;

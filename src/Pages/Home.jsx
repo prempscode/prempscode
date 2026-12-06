@@ -16,7 +16,16 @@ const Home = () => {
           <ResumeButton />
         </div>
         <div className="pic">
-          <img src="/img2.png" alt="profile-pic-Prem" />
+          <img
+            className="pic-image--dark"
+            src="/img2.png"
+            alt="profile-pic-Prem"
+          />
+          <img
+            className="pic-image--light"
+            src="/img3.png"
+            alt="profile-pic-Prem"
+          />
         </div>
       </div>
     </>

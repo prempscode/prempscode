@@ -19,7 +19,7 @@ header {
 
 a {
   font-size: 16px;
-  color: #9ca3af;
+  color: var(--link-color);
   text-decoration: none;
   padding: 7px 13px;
   border-radius: 12%;
@@ -41,11 +41,12 @@ a {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 .link:hover {
-  background: #343434;
+  background: var(--surface-hover);
+  color: var(--link-hover);
   transition: all 0.3s;
 }
 .active {
-  color: white;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -57,10 +58,17 @@ a {
   margin-bottom: 30px;
 }
 .footer-content .footer-data {
-  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+.footer-links {
+  display: flex;
+  align-items: center;
 }
 .footer-content .footer-data .f-link:hover {
-  color: #dbc8c8;
+  color: var(--text-primary);
 }
 
 @media (max-width: 600px) {
@@ -132,11 +140,11 @@ a {
   }
 
   .nav-toggle:hover {
-    background: #343434;
+    background: var(--surface-hover);
   }
 
   .nav-toggle:focus-visible {
-    outline: 1px solid skyblue;
+    outline: 1px solid var(--focus-color);
     outline-offset: 2px;
   }
 
@@ -145,7 +153,7 @@ a {
     width: 16px;
     height: 2px;
     border-radius: 2px;
-    background: #9ca3af;
+    background: var(--link-color);
     transition:
       transform 0.2s ease,
       opacity 0.2s ease;
@@ -206,24 +214,24 @@ a {
   .nav-links-content a {
     width: 100%;
     padding: 14px 0;
-    border-bottom: 1px solid rgb(154 155 157 / 22%);
+    border-bottom: 1px solid var(--border-soft);
     border-radius: 0;
     font-size: 17px;
     line-height: 1.4;
   }
 
   .navbar.is-open .nav-links-content a.active {
-    color: #ffffff;
+    color: var(--text-primary);
     font-weight: 600;
   }
 
   .navbar.is-open .nav-links-content a:hover {
     background: transparent;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .navbar.is-open .nav-links-content a:focus-visible {
-    outline: 1px solid skyblue;
+    outline: 1px solid var(--focus-color);
     outline-offset: 2px;
   }
 
@@ -233,10 +241,20 @@ a {
   }
 
   .footer-content .footer-data {
-    display: flex;
+    position: relative;
+    display: block;
+  }
+
+  .footer-links {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+
+  .footer-content .theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
   }
 
   .footer-content .footer-data a {

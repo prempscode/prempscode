@@ -1,3 +1,65 @@
+:root {
+  color-scheme: dark;
+  --page-background: #0c0c0c;
+  --text-primary: #ffffff;
+  --text-muted: #9a9b9d;
+  --text-subtle: #858991;
+  --text-dim: #777b83;
+  --link-color: #9ca3af;
+  --link-hover: #ffffff;
+  --surface: #17181b;
+  --surface-soft: rgb(255 255 255 / 2%);
+  --surface-hover: #343434;
+  --border-color: rgb(154 155 157 / 24%);
+  --border-soft: rgb(154 155 157 / 18%);
+  --accent-color: skyblue;
+  --accent-background: rgb(135 206 235 / 9%);
+  --accent-border: rgb(135 206 235 / 55%);
+  --accent-text: #a9d8ed;
+  --focus-color: skyblue;
+  --error-color: #e6a3a3;
+  --scrollbar-color: #45484e;
+  --selection-background: #9a9b9d;
+  --selection-color: #0c0c0c;
+  --button-shadow: #636363;
+  --contribution-empty: #27292d;
+  --contribution-level-1: #454a52;
+  --contribution-level-2: #686f79;
+  --contribution-level-3: #9ba2ad;
+  --contribution-level-4: #e5e7eb;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #f8f9fa;
+  --text-primary: #202124;
+  --text-muted: #5f6368;
+  --text-subtle: #70757a;
+  --text-dim: #777b83;
+  --link-color: #5f6670;
+  --link-hover: #202124;
+  --surface: #ffffff;
+  --surface-soft: #ffffff;
+  --surface-hover: #e9ecef;
+  --border-color: rgb(32 33 36 / 16%);
+  --border-soft: rgb(32 33 36 / 12%);
+  --accent-color: #176b9b;
+  --accent-background: rgb(23 107 155 / 8%);
+  --accent-border: rgb(23 107 155 / 38%);
+  --accent-text: #15577c;
+  --focus-color: #176b9b;
+  --error-color: #a33131;
+  --scrollbar-color: #a4a9ae;
+  --selection-background: #c9e6f4;
+  --selection-color: #202124;
+  --button-shadow: #c4c8cc;
+  --contribution-empty: #ebedf0;
+  --contribution-level-1: #9be9a8;
+  --contribution-level-2: #40c463;
+  --contribution-level-3: #30a14e;
+  --contribution-level-4: #216e39;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,8 +71,8 @@ html {
 }
 
 body {
-  background-color: rgb(12, 12, 12);
-  color: #ffffff;
+  background-color: var(--page-background);
+  color: var(--text-primary);
   font-family:
     "Segoe UI",
     -apple-system,
@@ -18,11 +80,14 @@ body {
     Roboto,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
 ::selection {
-  background-color: #9a9b9d;
-  color: #0c0c0c;
+  background-color: var(--selection-background);
+  color: var(--selection-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
