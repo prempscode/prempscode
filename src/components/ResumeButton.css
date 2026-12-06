@@ -183,6 +183,11 @@
   .resume-button {
     min-height: 34px;
     padding: 6px 10px;
+    filter: none;
+  }
+
+  .resume-button:active {
+    filter: none;
   }
 
   .resume-button__crown {
