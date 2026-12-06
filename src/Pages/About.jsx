@@ -9,25 +9,6 @@ const About = () => {
         <h1>About</h1>
       </div>
       <div className="body">
-        <div className="link-section section-head ">
-          <h3>Links</h3>
-          <div className="lists">
-            <ul>
-              <li>
-                <span>Github:</span>
-                <a href="https://github.com/prempscode">@prempscode</a>
-              </li>
-
-              <li>
-                <span>LinkedIn:</span>
-                <a href="https://www.linkedin.com/in/prempscode/">
-                  https://www.linkedin.com/in/prempscode/
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
         <div className="me-section section-head ">
           <h3>Me</h3>
           <p>
