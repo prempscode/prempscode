@@ -9,8 +9,8 @@ const Project = () => {
         </Link>
       </div>
       <div className="title">
-        <title>Projects | Prem PS</title>
-        <h1>Projects</h1>
+        <title>Projects & Certifications | Prem PS</title>
+        <h1>Projects & Certifications</h1>
       </div>
       <div className="body">
         
