@@ -12,7 +12,7 @@ const Home = () => {
             Building backend systems and web applications with a focus on clean
             architecture, reliability, and performance.
           </p>
-          <p>Love learning and bringing creative ideas to life 😎</p>
+          <p>Love learning and bringing creative ideas to life😎</p>
           <ResumeButton />
         </div>
         <div className="pic">
