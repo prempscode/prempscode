@@ -132,6 +132,9 @@ ul li {
   width: 18px;
   height: 18px;
 }
+.interest-section .lists ul {
+  list-style: none;
+}
 .education-section .college {
   padding-bottom: 0;
   margin-bottom: 0;
@@ -148,7 +151,7 @@ ul li {
   margin-bottom: 0;
 }
 .education-section .college .expected-date {
-  padding: 3px 0 5px 50px;
+  padding: 3px 0 5px 30px;
   font-style: italic;
   font-size: 15px;
 }
@@ -270,6 +273,20 @@ body {
 .project-link {
   text-decoration: underline;
   color: skyblue;
+}
+
+.projects-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.projects-cta-heading {
+  color: #e5e7eb;
+  font-size: 20px;
+  font-weight: 400;
 }
 
 .projects-page {
@@ -554,5 +571,177 @@ body {
 
   .certificate-skills {
     justify-content: flex-start;
+  }
+}
+
+.github-activity {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(154 155 157 / 18%);
+}
+
+.github-activity-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.github-activity-title {
+  color: #e5e7eb;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.github-activity-total,
+.github-activity-message {
+  padding: 5px 0 0;
+  color: #9a9b9d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.github-profile-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  color: #9a9b9d;
+  font-size: 13px;
+}
+
+.github-profile-link:hover {
+  color: skyblue;
+}
+
+.github-activity-error {
+  color: #e6a3a3;
+}
+
+.github-calendar-scroll {
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-color: #45484e transparent;
+  scrollbar-width: thin;
+}
+
+.github-calendar-scroll:focus-visible {
+  border-radius: 4px;
+  outline: 1px solid skyblue;
+  outline-offset: 3px;
+}
+
+.github-calendar-inner {
+  width: max-content;
+}
+
+.github-month-row,
+.github-calendar-body {
+  display: flex;
+  gap: 10px;
+}
+
+.github-month-row {
+  margin-bottom: 7px;
+}
+
+.github-calendar-spacer,
+.github-weekday-labels {
+  width: 28px;
+  flex: 0 0 28px;
+}
+
+.github-month-labels,
+.github-contribution-weeks {
+  display: flex;
+  gap: 3px;
+}
+
+.github-month-label {
+  width: 10px;
+  flex: 0 0 10px;
+  overflow: visible;
+  color: #858991;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.github-weekday-labels {
+  display: grid;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  color: #858991;
+  font-size: 9px;
+  line-height: 10px;
+}
+
+.github-contribution-week {
+  display: grid;
+  flex: 0 0 10px;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+}
+
+.github-contribution-cell {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgb(255 255 255 / 3%);
+  border-radius: 2px;
+  background: #27292d;
+}
+
+.github-contribution-cell[data-level="1"] {
+  background: #454a52;
+}
+
+.github-contribution-cell[data-level="2"] {
+  background: #686f79;
+}
+
+.github-contribution-cell[data-level="3"] {
+  background: #9ba2ad;
+}
+
+.github-contribution-cell[data-level="4"] {
+  background: #e5e7eb;
+}
+
+.github-empty-cell {
+  visibility: hidden;
+}
+
+.github-activity-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  color: #858991;
+  font-size: 11px;
+}
+
+.github-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.github-legend .github-contribution-cell {
+  width: 9px;
+  height: 9px;
+}
+
+@media (max-width: 480px) {
+  .github-activity {
+    margin-top: 64px;
+  }
+
+  .github-activity-header,
+  .github-activity-footer {
+    flex-wrap: wrap;
   }
 }

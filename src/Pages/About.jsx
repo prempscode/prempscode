@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import GithubActivity from "../components/GithubActivity";
 
 const About = () => {
   return (
@@ -40,8 +41,26 @@ const About = () => {
           </p>
         </div>
 
+        <div className="education-section section-head ">
+          <h3>Education</h3>
+          <div className="college">
+            <span className="education-school">
+              <span className="about-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+                  <path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" />
+                </svg>
+              </span>
+              Institute of Technical Education and Research (ITER), SOA
+              University
+            </span>
+            <p className="course">Bachelor of Computer Applications (BCA)</p>
+            <p className="expected-date">Graduation: October 2027</p>
+          </div>
+        </div>
+
         <div className="interest-section section-head ">
-          <h3>Interest</h3>
+          <h3>Interests</h3>
           <p>A few things I like to do in my free time:</p>
           <div className="lists">
             <ul>
@@ -52,7 +71,7 @@ const About = () => {
                     <path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z" />
                   </svg>
                 </span>
-                <span>Exploring new teach products.</span>
+                <span>Exploring new tech products.</span>
               </li>
               <li>
                 <span className="interest-icon" aria-hidden="true">
@@ -86,25 +105,14 @@ const About = () => {
             </ul>
           </div>
         </div>
-        <div className="education-section section-head ">
-          <h3>Education</h3>
-          <p className="college">
-            <span className="education-school">
-              <span className="about-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m2 9 10-5 10 5-10 5L2 9Z" />
-                  <path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" />
-                </svg>
-              </span>
-              Institute of Technical Education and Research (ITER), SOA
-              University
-            </span>
-            <p className="course">- Bachelor of Computer Applications (BCA)</p>
-            <p className="expected-date">-- Graduation: October 2027 </p>
-          </p>
-        </div>
       </div>
-      <Link className="project-link" to={"/projects"}>Certifications & Projects →</Link>
+      <div className="projects-cta">
+        <h3 className="projects-cta-heading">Projects &amp; Certifications</h3>
+        <Link className="project-link" to="/projects">
+          View my projects &amp; certifications →
+        </Link>
+      </div>
+      <GithubActivity />
     </>
   );
 };
