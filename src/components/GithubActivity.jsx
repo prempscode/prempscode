@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "../Pages/pages.css";
 
 const CONTRIBUTIONS_API =
-  "https://github-contributions-api.jogruber.de/v4/prempscode?y=last";
+  "https://github-contributions-api.jogruber.de/v4/prempscode";
 const GITHUB_PROFILE = "https://github.com/prempscode";
 
 const formatDate = (date) =>
@@ -34,10 +34,14 @@ const buildWeeks = (contributions) => {
 };
 
 const GithubActivity = () => {
+  const [selectedYear, setSelectedYear] = useState(
+    String(new Date().getFullYear()),
+  );
   const [contributionData, setContributionData] = useState({
     status: "loading",
     contributions: [],
-    total: 0,
+    years: [],
+    totals: {},
     error: "",
   });
 
@@ -56,7 +60,12 @@ const GithubActivity = () => {
 
         const data = await response.json();
 
-        if (!Array.isArray(data.contributions) || !data.contributions.length) {
+        if (
+          !Array.isArray(data.contributions) ||
+          !data.contributions.length ||
+          !data.total ||
+          typeof data.total !== "object"
+        ) {
           throw new Error("Contribution data is missing or invalid.");
         }
 
@@ -78,13 +87,31 @@ const GithubActivity = () => {
           })
           .sort((a, b) => a.date.localeCompare(b.date));
 
+        const yearsWithData = new Set(
+          contributions.map((contribution) => contribution.date.slice(0, 4)),
+        );
+        const years = Object.keys(data.total)
+          .filter(
+            (year) =>
+              /^\d{4}$/.test(year) &&
+              Number.isInteger(data.total[year]) &&
+              data.total[year] >= 0 &&
+              yearsWithData.has(year),
+          )
+          .sort((a, b) => Number(b) - Number(a));
+
+        if (!years.length) {
+          throw new Error("Contribution service returned no available years.");
+        }
+
+        setSelectedYear((currentYear) =>
+          years.includes(currentYear) ? currentYear : years[0],
+        );
         setContributionData({
           status: "success",
           contributions,
-          total: contributions.reduce(
-            (sum, contribution) => sum + contribution.count,
-            0,
-          ),
+          years,
+          totals: data.total,
           error: "",
         });
       } catch (error) {
@@ -92,7 +119,8 @@ const GithubActivity = () => {
           setContributionData({
             status: "error",
             contributions: [],
-            total: 0,
+            years: [],
+            totals: {},
             error: error.message,
           });
         }
@@ -103,10 +131,26 @@ const GithubActivity = () => {
     return () => controller.abort();
   }, []);
 
-  const weeks =
-    contributionData.status === "success"
-      ? buildWeeks(contributionData.contributions)
+  const availableYear =
+    contributionData.years.includes(selectedYear)
+      ? selectedYear
+      : contributionData.years[0];
+  const today = new Date();
+  const currentYear = String(today.getFullYear());
+  const todayDate = [
+    currentYear,
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+  const selectedContributions =
+    contributionData.status === "success" && availableYear
+      ? contributionData.contributions.filter((contribution) =>
+          contribution.date.startsWith(availableYear) &&
+          (availableYear !== currentYear || contribution.date <= todayDate),
+        )
       : [];
+  const weeks =
+    selectedContributions.length > 0 ? buildWeeks(selectedContributions) : [];
 
   return (
     <section className="github-activity" aria-labelledby="github-activity-title">
@@ -117,19 +161,27 @@ const GithubActivity = () => {
           </h2>
           {contributionData.status === "success" && (
             <p className="github-activity-total">
-              {contributionData.total.toLocaleString()} contributions in the
-              last year
+              {contributionData.totals[availableYear].toLocaleString()}{" "}
+              contributions in {availableYear}
             </p>
           )}
         </div>
-        <a
-          className="github-profile-link"
-          href={GITHUB_PROFILE}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View profile <span aria-hidden="true">↗</span>
-        </a>
+        <div className="github-activity-actions">
+          {contributionData.status === "success" && (
+            <select
+              className="github-year-select"
+              aria-label="Select contribution year"
+              value={availableYear}
+              onChange={(event) => setSelectedYear(event.target.value)}
+            >
+              {contributionData.years.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
       </div>
 
       {contributionData.status === "loading" && (
@@ -146,11 +198,12 @@ const GithubActivity = () => {
 
       {contributionData.status === "success" && (
         <>
-          <div
+          <a
             className="github-calendar-scroll"
-            role="region"
-            aria-label="GitHub contributions for the last year"
-            tabIndex={0}
+            href={GITHUB_PROFILE}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open prempscode's GitHub profile. Contribution graph for ${availableYear}.`}
           >
             <div className="github-calendar-inner">
               <div className="github-month-row" aria-hidden="true">
@@ -210,7 +263,7 @@ const GithubActivity = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </a>
           <div className="github-activity-footer">
             <span>Data updates about once an hour</span>
             <div className="github-legend" aria-label="Contribution levels">

@@ -366,7 +366,6 @@ body {
 .certificate-card {
   min-width: 0;
   padding: 20px;
-  border: 1px solid rgb(154 155 157 / 18%);
   border-radius: 12px;
   background: rgb(255 255 255 / 2%);
 }
@@ -571,6 +570,28 @@ body {
   font-weight: 600;
 }
 
+.github-activity-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.github-year-select {
+  padding: 6px 26px 6px 9px;
+  border: 1px solid rgb(154 155 157 / 25%);
+  border-radius: 6px;
+  background: #17181b;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.github-year-select:focus-visible {
+  outline: 1px solid skyblue;
+  outline-offset: 2px;
+}
+
 .github-activity-total,
 .github-activity-message {
   padding: 5px 0 0;
@@ -579,27 +600,17 @@ body {
   line-height: 1.5;
 }
 
-.github-profile-link {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 0;
-  color: #9a9b9d;
-  font-size: 13px;
-}
-
-.github-profile-link:hover {
-  color: skyblue;
-}
-
 .github-activity-error {
   color: #e6a3a3;
 }
 
 .github-calendar-scroll {
+  display: block;
   overflow-x: auto;
   padding: 4px 0 8px;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
   scrollbar-color: #45484e transparent;
   scrollbar-width: thin;
 }
@@ -720,5 +731,10 @@ body {
   .github-activity-header,
   .github-activity-footer {
     flex-wrap: wrap;
+  }
+
+  .github-activity-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
