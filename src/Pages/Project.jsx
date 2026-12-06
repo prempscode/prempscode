@@ -72,8 +72,8 @@ const Project = () => {
     <div className="projects-page">
       <title>Projects &amp; Certifications | Prem PS</title>
 
-      <div className="projects-back-button">
-        <Link to="/about" className="projects-back-link">
+      <div className="back-button">
+        <Link to="/about" className="back-link">
           Back
         </Link>
       </div>

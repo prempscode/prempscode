@@ -106,8 +106,8 @@ const About = () => {
           </div>
         </div>
       </div>
-      <div className="projects-cta">
-        <h3 className="projects-cta-heading">Projects &amp; Certifications</h3>
+      <div className="projects-cta section-head">
+        <h3>Projects &amp; Certifications</h3>
         <Link className="project-link" to="/projects">
           View my projects &amp; certifications →
         </Link>
