@@ -350,8 +350,9 @@ body {
   height: 24px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(154 155 157 / 25%);
+  border: 0;
   border-radius: 999px;
+  background: rgb(255 255 255 / 2%);
   color: #9a9b9d;
   font-size: 12px;
 }
@@ -396,6 +397,17 @@ body {
   line-height: 1.45;
 }
 
+.project-card:hover .project-name,
+.project-card:focus-within .project-name {
+  animation: project-title-nudge 420ms ease-out;
+}
+
+@keyframes project-title-nudge {
+  45% {
+    transform: translateX(6px);
+  }
+}
+
 .project-description {
   flex: 1;
   padding: 12px 0 18px;
@@ -415,7 +427,6 @@ body {
 .certificate-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding: 7px 11px;
   border: 1px solid rgb(154 155 157 / 24%);
   border-radius: 7px;
@@ -425,6 +436,32 @@ body {
     color 0.2s ease,
     border-color 0.2s ease,
     background 0.2s ease;
+}
+
+.project-action-arrow,
+.certificate-link-arrow {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  margin-left: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  white-space: nowrap;
+  transition:
+    max-width 0.25s ease,
+    margin-left 0.25s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.project-action:hover .project-action-arrow,
+.project-action:focus-visible .project-action-arrow,
+.certificate-link:hover .certificate-link-arrow,
+.certificate-link:focus-visible .certificate-link-arrow {
+  max-width: 1em;
+  margin-left: 6px;
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .project-action:hover,
@@ -736,5 +773,17 @@ body {
   .github-activity-actions {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover .project-name,
+  .project-card:focus-within .project-name {
+    animation: none;
+  }
+
+  .project-action-arrow,
+  .certificate-link-arrow {
+    transition: none;
   }
 }

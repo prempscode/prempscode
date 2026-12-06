@@ -6,10 +6,12 @@ import About from "./Pages/About";
 import LessonDetail from "./Pages/LessonDetail";
 import College from "./Pages/College";
 import Project from "./Pages/Project";
+import SmoothScroll from "./components/SmoothScroll";
 
 const App = () => {
   return (
     <BrowserRouter>
+      <SmoothScroll />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />

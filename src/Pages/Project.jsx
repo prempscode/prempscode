@@ -108,7 +108,10 @@ const Project = () => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  GitHub <span aria-hidden="true">↗</span>
+                  GitHub{" "}
+                  <span className="project-action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
                 <a
                   className="project-action project-demo-action"
@@ -116,7 +119,10 @@ const Project = () => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Live demo <span aria-hidden="true">↗</span>
+                  Live demo{" "}
+                  <span className="project-action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
               </div>
             </article>
@@ -178,7 +184,10 @@ const Project = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                View certificate <span aria-hidden="true">↗</span>
+                View certificate{" "}
+                <span className="certificate-link-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             </article>
           ))}
