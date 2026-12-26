@@ -9,7 +9,6 @@
 
 - 👨‍💻 All of my projects are available at [https://prempscode.vercel.app/](https://prempscode.vercel.app/projects)
 
-- 📫 How to reach me **prempravash65@gmail.com**
 
 - 📄 Know about my experiences [https://github.com/prempscode/resume/blob/main/PremPravashSahu_R%C3%A9sum%C3%A9.pdf](https://github.com/prempscode/resume/blob/main/PremPravashSahu_R%C3%A9sum%C3%A9.pdf)
 
