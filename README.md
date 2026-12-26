@@ -1,13 +1,13 @@
 <h1 align="center">Hi 👋, I'm Prem Pravash Sahu</h1>
 <h3 align="center">Aspiring Software Developer | Node.js, PostgreSQL, React</h3>
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=prempscode" alt="prempscode" /></a> </p>
+
 
 - 🔭 I’m currently working on [Pixel-AI | Personal Assistant](https://github.com/prempscode/Pixel-AI-Personal-Assistant)
 
 - 🌱 I’m currently learning **TypeScript and AI**
 
-- 👨‍💻 All of my projects are available at [https://prempscode.vercel.app/](https://prempscode.vercel.app/)
+- 👨‍💻 All of my projects are available at [https://prempscode.vercel.app/](https://prempscode.vercel.app/projects)
 
 - 📫 How to reach me **prempravash65@gmail.com**
 
